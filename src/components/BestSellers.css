@@ -1,0 +1,271 @@
+.bestsellers {
+  background: #0f0f0f;
+  padding: 48px 48px 100px;
+}
+
+.bestsellers-top {
+  max-width: 1400px;
+  margin: 0 auto 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bestsellers-top h2 {
+  font-size: 2.2rem;
+  color: #fff;
+}
+
+.bestsellers-viewall {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.25s ease;
+}
+
+.bestsellers-viewall:hover {
+  gap: 10px;
+}
+
+.bestsellers-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 70px 24px;
+}
+
+.bs-card {
+  position: relative;
+  background: #fff;
+  border-radius: 28px;
+  padding: 104px 20px 26px;
+  text-align: center;
+  overflow: visible;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.bs-card:hover {
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.32), 0 0 0 1px color-mix(in srgb, var(--bs-accent) 30%, transparent);
+  transform: translateY(-6px);
+}
+
+.bs-card-media {
+  position: absolute;
+  top: -70px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0 auto;
+  width: max-content;
+  cursor: zoom-in;
+}
+
+.bs-card-media:focus-visible {
+  outline: 2px solid #e0a23b;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.bs-card-img {
+  height: 170px;
+  width: auto;
+  /* Override the global img{max-width:100%} so the bottle keeps its true
+     aspect ratio and can bleed above the card's own top edge. */
+  max-width: none;
+  -webkit-clip-path: inset(0 0 15% 0);
+  clip-path: inset(0 0 15% 0);
+  filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.35));
+  transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1), filter 0.55s ease;
+}
+
+.bs-card:hover .bs-card-img {
+  transform: translateY(-12px) rotate(-5deg);
+  filter: drop-shadow(0 28px 22px rgba(0, 0, 0, 0.4));
+}
+
+/* Soft scent mist that drifts up out of the bottle on hover. */
+.bs-card-mist {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.bs-card-mist i {
+  position: absolute;
+  left: calc((var(--i) - 2) * 9px);
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--bs-accent) 55%, #fff) 0%, transparent 70%);
+  filter: blur(3px);
+  opacity: 0;
+}
+
+.bs-card:hover .bs-card-mist i {
+  animation: bs-mist 2.2s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.32s);
+}
+
+@keyframes bs-mist {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc((var(--i) - 2) * 10px), -90px) scale(2.2);
+  }
+}
+
+.bs-card-info {
+  padding: 0 2px;
+}
+
+.bs-card-price {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.bs-card-rating {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #c68a1f;
+  margin-bottom: 4px;
+}
+
+.bs-card-reviews {
+  color: #a8a29b;
+  font-weight: 500;
+}
+
+.bs-card-name {
+  font-size: 0.92rem;
+  color: #8a8a8a;
+  margin-bottom: 12px;
+  transition: color 0.2s ease;
+}
+
+.bs-card-name:hover {
+  color: var(--text-dark);
+}
+
+.bs-card-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.bs-card-notes li {
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: #6f665d;
+  background: #f5f0e9;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  transition-delay: calc(var(--d, 0) * 50ms);
+}
+
+.bs-card-notes li:nth-child(2) {
+  --d: 1;
+}
+
+.bs-card-notes li:nth-child(3) {
+  --d: 2;
+}
+
+.bs-card:hover .bs-card-notes li {
+  background: color-mix(in srgb, var(--bs-accent) 14%, #fff);
+  color: var(--bs-accent);
+  transform: translateY(-2px);
+}
+
+.bs-card-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.bs-card-quick {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-dark);
+  border: 1px solid #e6e0d8;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bs-card-quick:hover {
+  background: var(--bs-accent);
+  border-color: var(--bs-accent);
+  color: #fff;
+}
+
+.bs-card-add {
+  padding: 11px 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--text-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.bs-card-add:hover {
+  background: var(--bs-accent);
+  transform: translateY(-2px);
+}
+
+.bs-card-add:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs-card:hover .bs-card-mist i {
+    animation: none;
+  }
+
+  .bs-card:hover .bs-card-img {
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .bestsellers {
+    padding: 70px 20px 80px;
+  }
+
+  .bestsellers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .bestsellers-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+}
